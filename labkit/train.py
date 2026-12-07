@@ -131,6 +131,26 @@ def train(cfg: Config) -> dict:
     if dev.device == "cuda":                # MPS aborts with checkpointing; at batch 1 it does not need it
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.enable_input_require_grads()  # checkpointing + frozen embeddings needs this with PEFT
+
+    # Project lm_head (152k vocab) only at supervised positions (shifted labels != IGNORE).
+    # Bit-for-bit identical to ForCausalLMLoss, while avoiding ~2 GB fp32 logits OOM on 4 GB GPUs.
+    from transformers.modeling_outputs import CausalLMOutputWithPast
+    _orig_forward = model.forward
+    _base = model
+
+    def _sparse_causal_forward(input_ids=None, attention_mask=None, labels=None, **kwargs):
+        if labels is None:
+            return _orig_forward(input_ids=input_ids, attention_mask=attention_mask, **kwargs)
+        out = _base.model(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
+        shift_labels = torch.nn.functional.pad(labels, (0, 1), value=IGNORE)[..., 1:].reshape(-1)
+        mask = shift_labels != IGNORE
+        active_hidden = out.last_hidden_state.reshape(-1, out.last_hidden_state.size(-1))[mask]
+        logits = _base.lm_head(active_hidden)
+        loss = _base.loss_function(logits=logits, labels=None, vocab_size=_base.config.vocab_size,
+                                   shift_labels=shift_labels[mask], **kwargs)
+        return CausalLMOutputWithPast(loss=loss)
+
+    model.forward = _sparse_causal_forward
     model = get_peft_model(model, lcfg)
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     n_all = sum(p.numel() for p in model.parameters())

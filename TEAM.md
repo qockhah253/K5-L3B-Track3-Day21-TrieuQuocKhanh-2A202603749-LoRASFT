@@ -1,27 +1,15 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: Cá nhân (Triệu Quốc Khánh) · Lớp: L3B · Repo: K5-L3B-Track3-Day21-TrieuQuocKhanh-2A202603749-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
-
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+| 1 | Triệu Quốc Khánh (trưởng nhóm) | 2A202603749 | Thực hiện toàn bộ bài cá nhân (CP1–CP4 & Bonus) | có |
 
 # Cá nhân
 
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
+## TrieuQuocKhanh-2A202603749
 
-## NguyenVanA-2201234
-
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
-
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Checkpoint đã làm: CP1, CP2, CP3, CP4 và các thí nghiệm Bonus
+- Đã làm gì: Thiết lập môi trường GPU local (RTX 3050 Laptop GPU, bf16), kiểm tra mask audit và phân tích phần token mang loss (CP1), huấn luyện LoRA SFT trên Qwen/Qwen3-0.6B cho Contract A (CP2), đo so sánh công bằng với base model (zero/few-shot) kèm kiểm tra regression trên Contract B SQL (CP3), export/quantize sang GGUF f16/Q8_0/Q4_K_M và chạy round-trip qua llama-server (CP4), thực hiện các thí nghiệm Bonus và viết báo cáo.
+- Đóng góp: 100%
